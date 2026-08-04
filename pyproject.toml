@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shelfwatch"
+version = "1.0.0"
+description = "A repeatable bookstore catalog scraper with snapshot history"
+requires-python = ">=3.10"
+dependencies = ["beautifulsoup4>=4.12,<5", "requests>=2.31,<3"]
+
+[project.scripts]
+shelfwatch = "shelfwatch.cli:main"
+
+[tool.setuptools]
+packages = ["shelfwatch"]
+
+[tool.setuptools.package-data]
+shelfwatch = ["report.html"]

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfWatch · Snapshot $run</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#202c27;font:16px/1.5 "DM Sans",system-ui,sans-serif}
+header,main{max-width:1024px;margin:auto;padding:24px clamp(16px,4vw,48px)}header{display:flex;justify-content:space-between;border-bottom:1px solid #bac2b8}
+header b{letter-spacing:-.04em}h1,strong{font-family:"Spectral",Georgia,serif}h1{font-size:clamp(40px,7vw,76px);font-weight:500;letter-spacing:-.055em;line-height:1.05;margin:24px 0 8px}
+p,small{color:#526258}.metrics{display:flex;gap:clamp(18px,6vw,64px);background:#e4ebe2;margin:28px 0;padding:20px;border-block:1px solid #bac2b8}
+dt,label{font-size:13px}dd{margin:0;font:clamp(22px,4vw,34px) Georgia,serif}.filters{display:flex;flex-wrap:wrap;gap:12px}.filters label:first-child{flex:1 1 180px}
+input,select{display:block;width:100%;border:1px solid #a9b4a9;background:#fffefa;border-radius:4px;font:inherit;padding:9px;color:inherit}
+details{border-top:1px solid #bec7bb}summary{display:grid;grid-template-columns:minmax(0,1fr) 4ch 8ch;gap:8px;align-items:center;padding:16px 0;cursor:pointer}
+strong{font-size:21px;font-weight:500}small{display:block;font-size:13px}.rating{color:#765719}summary b{text-align:right;font-variant-numeric:tabular-nums}
+summary strong::before{content:"▸ ";color:#54735b}details[open] summary strong::before{content:"▾ "}table{font-size:14px;width:100%;border-collapse:collapse;margin:4px 0 24px}
+caption,th,td{text-align:left;padding:6px}caption{font-weight:bold}th,td{border-bottom:1px solid #d5dbd1}
+</style></head>
+<body><header><b>ShelfWatch</b><span>Snapshot #$run</span></header><main>
+<h1>Catalog observations</h1><p>$date · $pages pages · $scope</p>
+<dl class="metrics"><div><dt>Books collected</dt><dd>$total</dd></div><div><dt>Median price</dt><dd>$median</dd></div><div><dt>Lowest price</dt><dd>$cheapest</dd></div></dl>
+<div class="filters"><label>Search titles<input id="query" type="search" placeholder="Book title"></label>
+<label>Category<select id="category"><option value="">All categories</option>$options</select></label>
+<label>Order by<select id="order"><option value="title">Title A–Z</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></div>
+<p id="count" aria-live="polite">$total books</p><section id="books" aria-label="Book observations">$cards</section></main>
+<script>
+const list = document.getElementById("books");
+const cards = Array.from(list.children);
+const query = document.getElementById("query");
+const category = document.getElementById("category");
+const order = document.getElementById("order");
+const title = card => card.querySelector("strong").textContent;
+function update() {
+  const search = query.value.trim().toLocaleLowerCase();
+  let visible = 0;
+  for (const card of cards) {
+    card.hidden = !title(card).toLocaleLowerCase().includes(search) ||
+      (category.value !== "" && card.dataset.category !== category.value);
+    if (!card.hidden) visible++;
+  }
+  document.getElementById("count").textContent = visible === 0 ? "No matching books" : visible + " of " + cards.length + " books";
+}
+order.addEventListener("change", () => {
+  cards.sort((a,b) => {
+    const delta = Number(a.dataset.price) - Number(b.dataset.price);
+    if (order.value !== "title" && delta) return order.value === "low" ? delta : -delta;
+    return title(a).localeCompare(title(b));
+  });
+  list.append(...cards);
+});
+query.addEventListener("input", update);
+category.addEventListener("change", update);
+</script></body></html>
