@@ -33,16 +33,16 @@ Use `shelfwatch export books.json` for JSON. Exports require a new filename. The
 
 ## Tools used
 
-| Tool | Role |
-| --- | --- |
-| Python and argparse | Run the command-line interface and coordinate collection, comparison, and export. |
-| Requests | Fetch listing and product pages using a shared HTTP session, timeouts, and retries for temporary failures. |
-| Beautiful Soup 4 | Parse listing cards, pagination links, breadcrumbs, and product tables from HTML. |
-| urllib | Resolve relative links and interpret the site's robots.txt rules. |
-| SQLite via sqlite3 | Commit a crawl as one transaction and retain earlier observations for comparison. |
-| csv and json | Write UTF-8 data files with decimal GBP prices. |
-| HTML, CSS, and JavaScript | Display a standalone report with title search, category filtering, price sorting, and expandable history. |
-| unittest | Run the offline parser, storage, export, and reporting checks. |
+| Tool                      | Role                                                                                                       |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Python and argparse       | Run the command-line interface and coordinate collection, comparison, and export.                          |
+| Requests                  | Fetch listing and product pages using a shared HTTP session, timeouts, and retries for temporary failures. |
+| Beautiful Soup 4          | Parse listing cards, pagination links, breadcrumbs, and product tables from HTML.                          |
+| urllib                    | Resolve relative links and interpret the site's robots.txt rules.                                          |
+| SQLite via sqlite3        | Commit a crawl as one transaction and retain earlier observations for comparison.                          |
+| csv and json              | Write UTF-8 data files with decimal GBP prices.                                                            |
+| HTML, CSS, and JavaScript | Display a standalone report with title search, category filtering, price sorting, and expandable history.  |
+| unittest                  | Run the offline parser, storage, export, and reporting checks.                                             |
 
 ## How pagination is handled
 
@@ -53,11 +53,11 @@ Use `shelfwatch export books.json` for JSON. Exports require a new filename. The
 
 ## Sample output and full data dump
 
-| File | Contents |
-| --- | --- |
-| [Sample CSV](data/sample.csv) | 20 book listings from a one-page crawl, plus a header. |
-| [Full catalog JSON](data/full_catalog.json) | 1,000 unique book listings collected across all 50 pages. |
-| [SQLite data dump](data/shelfwatch.sql) | Restorable database schema and all saved snapshots, including product details from the two detailed crawls. |
+| File                                        | Contents                                                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [Sample CSV](data/sample.json)              | 20 book listings from a one-page crawl, plus a header.                                                      |
+| [Full catalog JSON](data/full_catalog.json) | 1,000 unique book listings collected across all 50 pages.                                                   |
+| [SQLite data dump](data/shelfwatch.sql)     | Restorable database schema and all saved snapshots, including product details from the two detailed crawls. |
 
 The CSV and JSON files contain `title`, `url`, `price_gbp`, `stars`, and `availability`. Prices are decimal strings in GBP and ratings are integers from 1 to 5 in JSON. The bookstore supplies sample prices and stock labels.
 
